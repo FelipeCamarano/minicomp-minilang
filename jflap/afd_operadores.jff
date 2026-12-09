@@ -1,0 +1,172 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?><!--Created with JFLAP 7.1.--><structure>
+	<type>fa</type>
+	<automaton>
+		<!--The list of states.-->
+		<state id="0" name="q0">
+			<x>80.0</x>
+			<y>452.5</y>
+			<initial/>
+		</state>
+		<state id="1" name="ASSIGN">
+			<x>380.0</x>
+			<y>40.0</y>
+			<final/>
+		</state>
+		<state id="2" name="EQ">
+			<x>620.0</x>
+			<y>40.0</y>
+			<final/>
+		</state>
+		<state id="3" name="PLUS">
+			<x>380.0</x>
+			<y>95.0</y>
+			<final/>
+		</state>
+		<state id="4" name="MINUS">
+			<x>380.0</x>
+			<y>150.0</y>
+			<final/>
+		</state>
+		<state id="5" name="TIMES">
+			<x>380.0</x>
+			<y>205.0</y>
+			<final/>
+		</state>
+		<state id="6" name="DIVIDE">
+			<x>380.0</x>
+			<y>260.0</y>
+			<final/>
+		</state>
+		<state id="7" name="LT">
+			<x>380.0</x>
+			<y>315.0</y>
+			<final/>
+		</state>
+		<state id="8" name="GT">
+			<x>380.0</x>
+			<y>370.0</y>
+			<final/>
+		</state>
+		<state id="9" name="LPAREN">
+			<x>380.0</x>
+			<y>425.0</y>
+			<final/>
+		</state>
+		<state id="10" name="RPAREN">
+			<x>380.0</x>
+			<y>480.0</y>
+			<final/>
+		</state>
+		<state id="11" name="LBRACE">
+			<x>380.0</x>
+			<y>535.0</y>
+			<final/>
+		</state>
+		<state id="12" name="RBRACE">
+			<x>380.0</x>
+			<y>590.0</y>
+			<final/>
+		</state>
+		<state id="13" name="SEMICOLON">
+			<x>380.0</x>
+			<y>645.0</y>
+			<final/>
+		</state>
+		<state id="14" name="COLON">
+			<x>380.0</x>
+			<y>700.0</y>
+			<final/>
+		</state>
+		<state id="15" name="COMMA">
+			<x>380.0</x>
+			<y>755.0</y>
+			<final/>
+		</state>
+		<state id="16" name="DOT">
+			<x>380.0</x>
+			<y>810.0</y>
+			<final/>
+		</state>
+		<!--The list of transitions.-->
+		<transition>
+			<from>0</from>
+			<to>1</to>
+			<read>=</read>
+		</transition>
+		<transition>
+			<from>1</from>
+			<to>2</to>
+			<read>=</read>
+		</transition>
+		<transition>
+			<from>0</from>
+			<to>3</to>
+			<read>+</read>
+		</transition>
+		<transition>
+			<from>0</from>
+			<to>4</to>
+			<read>-</read>
+		</transition>
+		<transition>
+			<from>0</from>
+			<to>5</to>
+			<read>*</read>
+		</transition>
+		<transition>
+			<from>0</from>
+			<to>6</to>
+			<read>/</read>
+		</transition>
+		<transition>
+			<from>0</from>
+			<to>7</to>
+			<read>&lt;</read>
+		</transition>
+		<transition>
+			<from>0</from>
+			<to>8</to>
+			<read>&gt;</read>
+		</transition>
+		<transition>
+			<from>0</from>
+			<to>9</to>
+			<read>(</read>
+		</transition>
+		<transition>
+			<from>0</from>
+			<to>10</to>
+			<read>)</read>
+		</transition>
+		<transition>
+			<from>0</from>
+			<to>11</to>
+			<read>{</read>
+		</transition>
+		<transition>
+			<from>0</from>
+			<to>12</to>
+			<read>}</read>
+		</transition>
+		<transition>
+			<from>0</from>
+			<to>13</to>
+			<read>;</read>
+		</transition>
+		<transition>
+			<from>0</from>
+			<to>14</to>
+			<read>:</read>
+		</transition>
+		<transition>
+			<from>0</from>
+			<to>15</to>
+			<read>,</read>
+		</transition>
+		<transition>
+			<from>0</from>
+			<to>16</to>
+			<read>.</read>
+		</transition>
+	</automaton>
+</structure>

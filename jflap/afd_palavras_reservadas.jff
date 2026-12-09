@@ -1,0 +1,392 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?><!--Created with JFLAP 7.1.--><structure>
+	<type>fa</type>
+	<automaton>
+		<!--The list of states.-->
+		<state id="0" name="q0">
+			<x>80.0</x>
+			<y>328.8</y>
+			<initial/>
+		</state>
+		<state id="1" name="b">
+			<x>175.0</x>
+			<y>40.0</y>
+		</state>
+		<state id="2" name="be">
+			<x>270.0</x>
+			<y>40.0</y>
+		</state>
+		<state id="3" name="beg">
+			<x>365.0</x>
+			<y>40.0</y>
+		</state>
+		<state id="4" name="begi">
+			<x>460.0</x>
+			<y>40.0</y>
+		</state>
+		<state id="5" name="BEGIN">
+			<x>555.0</x>
+			<y>40.0</y>
+			<final/>
+		</state>
+		<state id="6" name="d">
+			<x>175.0</x>
+			<y>100.0</y>
+		</state>
+		<state id="7" name="DO">
+			<x>270.0</x>
+			<y>100.0</y>
+			<final/>
+		</state>
+		<state id="8" name="e">
+			<x>175.0</x>
+			<y>190.0</y>
+		</state>
+		<state id="9" name="el">
+			<x>270.0</x>
+			<y>160.0</y>
+		</state>
+		<state id="10" name="els">
+			<x>365.0</x>
+			<y>160.0</y>
+		</state>
+		<state id="11" name="ELSE">
+			<x>460.0</x>
+			<y>160.0</y>
+			<final/>
+		</state>
+		<state id="12" name="en">
+			<x>270.0</x>
+			<y>220.0</y>
+		</state>
+		<state id="13" name="END">
+			<x>365.0</x>
+			<y>220.0</y>
+			<final/>
+		</state>
+		<state id="14" name="i">
+			<x>175.0</x>
+			<y>310.0</y>
+		</state>
+		<state id="15" name="IF">
+			<x>270.0</x>
+			<y>280.0</y>
+			<final/>
+		</state>
+		<state id="16" name="in">
+			<x>270.0</x>
+			<y>340.0</y>
+		</state>
+		<state id="17" name="INT">
+			<x>365.0</x>
+			<y>340.0</y>
+			<final/>
+		</state>
+		<state id="18" name="p">
+			<x>175.0</x>
+			<y>400.0</y>
+		</state>
+		<state id="19" name="pr">
+			<x>270.0</x>
+			<y>400.0</y>
+		</state>
+		<state id="20" name="pro">
+			<x>365.0</x>
+			<y>400.0</y>
+		</state>
+		<state id="21" name="prog">
+			<x>460.0</x>
+			<y>400.0</y>
+		</state>
+		<state id="22" name="progr">
+			<x>555.0</x>
+			<y>400.0</y>
+		</state>
+		<state id="23" name="progra">
+			<x>650.0</x>
+			<y>400.0</y>
+		</state>
+		<state id="24" name="PROGRAM">
+			<x>745.0</x>
+			<y>400.0</y>
+			<final/>
+		</state>
+		<state id="25" name="r">
+			<x>175.0</x>
+			<y>460.0</y>
+		</state>
+		<state id="26" name="re">
+			<x>270.0</x>
+			<y>460.0</y>
+		</state>
+		<state id="27" name="rea">
+			<x>365.0</x>
+			<y>460.0</y>
+		</state>
+		<state id="28" name="READ">
+			<x>460.0</x>
+			<y>460.0</y>
+			<final/>
+		</state>
+		<state id="29" name="t">
+			<x>175.0</x>
+			<y>520.0</y>
+		</state>
+		<state id="30" name="th">
+			<x>270.0</x>
+			<y>520.0</y>
+		</state>
+		<state id="31" name="the">
+			<x>365.0</x>
+			<y>520.0</y>
+		</state>
+		<state id="32" name="THEN">
+			<x>460.0</x>
+			<y>520.0</y>
+			<final/>
+		</state>
+		<state id="33" name="w">
+			<x>175.0</x>
+			<y>610.0</y>
+		</state>
+		<state id="34" name="wh">
+			<x>270.0</x>
+			<y>580.0</y>
+		</state>
+		<state id="35" name="whi">
+			<x>365.0</x>
+			<y>580.0</y>
+		</state>
+		<state id="36" name="whil">
+			<x>460.0</x>
+			<y>580.0</y>
+		</state>
+		<state id="37" name="WHILE">
+			<x>555.0</x>
+			<y>580.0</y>
+			<final/>
+		</state>
+		<state id="38" name="wr">
+			<x>270.0</x>
+			<y>640.0</y>
+		</state>
+		<state id="39" name="wri">
+			<x>365.0</x>
+			<y>640.0</y>
+		</state>
+		<state id="40" name="writ">
+			<x>460.0</x>
+			<y>640.0</y>
+		</state>
+		<state id="41" name="WRITE">
+			<x>555.0</x>
+			<y>640.0</y>
+			<final/>
+		</state>
+		<!--The list of transitions.-->
+		<transition>
+			<from>4</from>
+			<to>5</to>
+			<read>n</read>
+		</transition>
+		<transition>
+			<from>3</from>
+			<to>4</to>
+			<read>i</read>
+		</transition>
+		<transition>
+			<from>2</from>
+			<to>3</to>
+			<read>g</read>
+		</transition>
+		<transition>
+			<from>1</from>
+			<to>2</to>
+			<read>e</read>
+		</transition>
+		<transition>
+			<from>0</from>
+			<to>1</to>
+			<read>b</read>
+		</transition>
+		<transition>
+			<from>6</from>
+			<to>7</to>
+			<read>o</read>
+		</transition>
+		<transition>
+			<from>0</from>
+			<to>6</to>
+			<read>d</read>
+		</transition>
+		<transition>
+			<from>10</from>
+			<to>11</to>
+			<read>e</read>
+		</transition>
+		<transition>
+			<from>9</from>
+			<to>10</to>
+			<read>s</read>
+		</transition>
+		<transition>
+			<from>8</from>
+			<to>9</to>
+			<read>l</read>
+		</transition>
+		<transition>
+			<from>12</from>
+			<to>13</to>
+			<read>d</read>
+		</transition>
+		<transition>
+			<from>8</from>
+			<to>12</to>
+			<read>n</read>
+		</transition>
+		<transition>
+			<from>0</from>
+			<to>8</to>
+			<read>e</read>
+		</transition>
+		<transition>
+			<from>14</from>
+			<to>15</to>
+			<read>f</read>
+		</transition>
+		<transition>
+			<from>16</from>
+			<to>17</to>
+			<read>t</read>
+		</transition>
+		<transition>
+			<from>14</from>
+			<to>16</to>
+			<read>n</read>
+		</transition>
+		<transition>
+			<from>0</from>
+			<to>14</to>
+			<read>i</read>
+		</transition>
+		<transition>
+			<from>23</from>
+			<to>24</to>
+			<read>m</read>
+		</transition>
+		<transition>
+			<from>22</from>
+			<to>23</to>
+			<read>a</read>
+		</transition>
+		<transition>
+			<from>21</from>
+			<to>22</to>
+			<read>r</read>
+		</transition>
+		<transition>
+			<from>20</from>
+			<to>21</to>
+			<read>g</read>
+		</transition>
+		<transition>
+			<from>19</from>
+			<to>20</to>
+			<read>o</read>
+		</transition>
+		<transition>
+			<from>18</from>
+			<to>19</to>
+			<read>r</read>
+		</transition>
+		<transition>
+			<from>0</from>
+			<to>18</to>
+			<read>p</read>
+		</transition>
+		<transition>
+			<from>27</from>
+			<to>28</to>
+			<read>d</read>
+		</transition>
+		<transition>
+			<from>26</from>
+			<to>27</to>
+			<read>a</read>
+		</transition>
+		<transition>
+			<from>25</from>
+			<to>26</to>
+			<read>e</read>
+		</transition>
+		<transition>
+			<from>0</from>
+			<to>25</to>
+			<read>r</read>
+		</transition>
+		<transition>
+			<from>31</from>
+			<to>32</to>
+			<read>n</read>
+		</transition>
+		<transition>
+			<from>30</from>
+			<to>31</to>
+			<read>e</read>
+		</transition>
+		<transition>
+			<from>29</from>
+			<to>30</to>
+			<read>h</read>
+		</transition>
+		<transition>
+			<from>0</from>
+			<to>29</to>
+			<read>t</read>
+		</transition>
+		<transition>
+			<from>36</from>
+			<to>37</to>
+			<read>e</read>
+		</transition>
+		<transition>
+			<from>35</from>
+			<to>36</to>
+			<read>l</read>
+		</transition>
+		<transition>
+			<from>34</from>
+			<to>35</to>
+			<read>i</read>
+		</transition>
+		<transition>
+			<from>33</from>
+			<to>34</to>
+			<read>h</read>
+		</transition>
+		<transition>
+			<from>40</from>
+			<to>41</to>
+			<read>e</read>
+		</transition>
+		<transition>
+			<from>39</from>
+			<to>40</to>
+			<read>t</read>
+		</transition>
+		<transition>
+			<from>38</from>
+			<to>39</to>
+			<read>i</read>
+		</transition>
+		<transition>
+			<from>33</from>
+			<to>38</to>
+			<read>r</read>
+		</transition>
+		<transition>
+			<from>0</from>
+			<to>33</to>
+			<read>w</read>
+		</transition>
+	</automaton>
+</structure>
