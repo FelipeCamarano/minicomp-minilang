@@ -22,12 +22,16 @@ minilang/
 │   ├── main.c               programa principal (./minilang)
 │   └── lex_main.c           utilitário que imprime só os tokens (./lextest)
 ├── tests/
-│   ├── run_tests.sh         roda todos os testes abaixo
+│   ├── run_tests.sh         roda os testes do código (make test)
+│   ├── lexico/              tokens impressos pelo lextest (.tokens) e erros léxicos (.err)
 │   ├── validos/             sintaxe: programas que devem ser aceitos
-│   ├── invalidos/           sintaxe: programas que devem ser rejeitados
+│   ├── invalidos/           sintaxe: programas que devem ser rejeitados, com as mensagens (.err)
+│   ├── ast/                 AST impressa por --ast (.ast)
 │   ├── execucao/            execução: .ml + .in (entrada) + .out (saída esperada)
 │   ├── trace/               execução com --trace
-│   └── erros_execucao/      programas que devem terminar com erro de execução
+│   ├── erros_execucao/      programas que devem terminar com erro de execução (.out e .err)
+│   ├── jflap/               testes dos arquivos do JFLAP contra o lexer e o parser (make test-jflap)
+│   └── RESULTADOS.md        resultado da última rodada de testes e defeitos corrigidos
 ├── jflap/                   autômatos dos tokens, gramática e tabelas LL(1)
 └── relatorio/               relatório final (Relatorio_MiniLang.pdf, enviado junto com a entrega)
 ```
@@ -141,19 +145,39 @@ Erro de execução (linha 3, coluna 3): limite de 10000000 passos excedido (poss
 ## Testes automatizados
 
 ```
-make test
+make test                                        # código: lexer, parser, AST, interpretador e linha de comando
+make test-jflap JFLAP_JAR=/caminho/JFLAP7.1.jar  # arquivos do JFLAP (precisa de javac e java)
 ```
 
-Roda `tests/run_tests.sh`, que executa os 4 grupos abaixo e termina com
-`28 passaram, 0 falharam`.
+`make test` roda `tests/run_tests.sh ./minilang ./lextest`, que termina com
+`145 passaram, 0 falharam`. As saídas esperadas foram escritas a partir da
+especificação e deste README.
 
 | Grupo | Qtde | O que verifica |
 |---|---|---|
-| `validos/` | 5 | o parser aceita fatorial, máximo, soma até zero, expressões e blocos aninhados |
-| `invalidos/` | 6 | o parser rejeita erros léxicos e sintáticos (inclui o exemplo 5.4 da especificação) |
-| `execucao/` | 11 | a saída bate com o `.out` para uma entrada dada (fatorial de 5 -> 120, máximo de 7 e 3 -> 7, soma de 5 3 2 0 -> 10, divisão inteira, `==`/`<`/`>`, variável sem valor, subtração negativa...) |
-| `trace/` | 1 | o rastreamento do fatorial de 3 bate com o esperado |
-| `erros_execucao/` | 5 | código de saída 3 e saída parcial correta: divisão por zero (duas formas), entrada esgotada, estouro de inteiro, laço infinito |
+| `lexico/` | 11 | a saída do `lextest` (tipo, lexema, linha e coluna de cada token) e as mensagens de erro léxico |
+| `validos/` | 24 | o parser aceita os exemplos da especificação e casos de borda (bloco vazio, `;` sobrando, comentários, CRLF, tab, `_` em nomes, prefixos de palavras reservadas) |
+| `invalidos/` | 41 | o parser rejeita erros léxicos e sintáticos, e cada mensagem (texto, linha e coluna) é igual à do `.err`; inclui o exemplo 5.4 da especificação |
+| `ast/` | 10 | a árvore impressa por `--ast`: precedência, associatividade à esquerda, parênteses, `if`/`while` |
+| `execucao/` | 28 | a saída bate com o `.out` para uma entrada dada (exemplos da especificação, divisão com negativos, limites de 32 bits, MDC, Fibonacci...) |
+| `trace/` | 5 | o rastreamento bate com o esperado (`if` sem `else`, variável sem valor, parênteses na expressão) |
+| `erros_execucao/` | 12 | código de saída 3, saída parcial e mensagem de erro igual à do `.err` |
+| linha de comando | 14 | opções, código de saída 2, ordem dos valores de entrada e leitura pelo stdin |
+
+`make test-jflap` compila os testes de `tests/jflap/` (Java, usando as classes
+do próprio JFLAP) e roda 451 verificações:
+
+- **AFDs x lexer (229):** cada `afd_*.jff` é um AFD e seus estados finais são
+  os tokens; cada linha de `tests/jflap/lexemas.txt` (lexema e veredito
+  esperado) passa pelo simulador do JFLAP e pelo lexer em C
+  (`tests/jflap/classe_lexema.c`), e os dois têm de dar o veredito esperado.
+- **Gramática x `tabelas_ll1.md` (102):** produções, FIRST, FOLLOW e tabela
+  LL(1) calculados pelo JFLAP são comparados com o `.md`, depois de aplicar o
+  mapeamento de letras; a tabela não tem conflitos.
+- **Tabela LL(1) do JFLAP x parser em C (120):** todos os programas de
+  `tests/` viram cadeias no alfabeto de uma letra e passam por uma análise
+  preditiva com pilha guiada pela tabela do JFLAP; o veredito tem de ser igual
+  ao de `./minilang --ast` e, sem erro léxico, os dois param no mesmo token.
 
 Para criar um teste novo de execução, coloque `nome.ml`, `nome.out` e, se
 precisar de entrada, `nome.in` em `tests/execucao/`.
@@ -232,6 +256,14 @@ Abra os arquivos `.jff` em `jflap/` com o JFLAP (`File -> Open`).
   `soma_ate_zero` em `afd_id.jff`. Como o JFLAP não tem classes de caracteres,
   há uma transição por caractere. O autômato de identificadores também aceita as
   palavras reservadas; o lexer as separa depois, consultando uma tabela.
+- `afd_whitespace.jff` reconhece espaço, tab, `\n` e `\r`, como o lexer. Os três
+  últimos estão gravados no XML como `&#9;`, `&#10;` e `&#13;` e, como o espaço,
+  aparecem sem rótulo visível no desenho.
+- Em `afd_comentario.jff`, o `[` está escrito como o rótulo `[[-[]`. O simulador
+  do JFLAP 7.1 lê todo rótulo que contém `[` como um intervalo `[x-y]`; com o
+  rótulo `[` sozinho, a simulação de qualquer comentário com texto depois de
+  `//` parava com erro. `[[-[]` é o intervalo que vai de `[` até `[`. O laço do
+  comentário também aceita tab e `\r`.
 - `tabelas_ll1.md`: produções numeradas, FIRST, FOLLOW e tabela LL(1) completa
   (sem conflitos).
 
@@ -243,9 +275,14 @@ Abra os arquivos `.jff` em `jflap/` com o JFLAP (`File -> Open`).
   recuperação. No exemplo 5.4 da especificação o parser aponta a expressão
   incompleta, o `then` ausente e um `.` esperado, e não a mensagem
   "`end` sem `begin`".
-- O autômato de `WHITESPACE` (`afd_whitespace.jff`) só reconhece o espaço (tab e
-  quebra de linha são difíceis de digitar no JFLAP). O lexer ignora espaço, tab,
-  `\n` e `\r`.
+- O autômato de comentário cobre os caracteres ASCII visíveis, tab e `\r`. O
+  lexer aceita qualquer caractere no comentário (inclusive acentos), menos a
+  quebra de linha.
+- Fora de comentários, um caractere acentuado (UTF-8) é contado como dois bytes:
+  gera dois erros léxicos e desloca a coluna dos tokens seguintes na mesma linha.
+- O número máximo (2147483647) e o tamanho máximo de identificador (63
+  caracteres) são verificados pelo lexer; os autômatos do JFLAP reconhecem só o
+  padrão, sem esses limites.
 - Os tokens `{`, `}`, `,` e `int` são reconhecidos pelo lexer, mas não aparecem
   na gramática; se usados, geram erro sintático.
 - O interpretador não faz análise semântica prévia: erros como divisão por zero
