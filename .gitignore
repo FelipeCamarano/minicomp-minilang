@@ -2,4 +2,6 @@ minilang
 lextest
 *.o
 *.exe
+*.class
+tests/jflap/build/
 relatorio/

@@ -1,0 +1,207 @@
+# Lexemas para os AFDs do JFLAP (jflap/afd_*.jff) e para o lexer em C.
+# Colunas: classe  lexema  afd  lexer  [nota]
+#   classe: nome do estado final no AFD e do token no lexer (token_name).
+#   lexema: escapes \s espaco, \t tab, \n quebra de linha, \r, \\ barra;
+#           (vazio) e a cadeia vazia.
+#   afd, lexer: veredito esperado (aceita ou rejeita), pela secao 3 da
+#           especificacao e pelos desvios do README. So diferem nos limites
+#           que um AFD nao modela: numero acima de 2147483647 e identificador
+#           com mais de 63 caracteres.
+
+# ---- ID: [a-z][a-z0-9_]* (o '_' e desvio do README) -> afd_id.jff
+ID          x                aceita   aceita
+ID          contador         aceita   aceita
+ID          var1             aceita   aceita
+ID          soma_ate_zero    aceita   aceita
+ID          a_b              aceita   aceita
+ID          a__b             aceita   aceita
+ID          a_               aceita   aceita
+ID          a1_b2            aceita   aceita
+ID          z9               aceita   aceita
+ID          abc123           aceita   aceita
+ID          abcdefghijklmnopqrstuvwxyz0123456789_abcdefghijklmnopqrstuvwxyz  aceita aceita  63 caracteres
+ID          abcdefghijklmnopqrstuvwxyz0123456789_abcdefghijklmnopqrstuvwxyza aceita rejeita 64 caracteres
+ID          progr            aceita   aceita   prefixo de reservada
+ID          programa         aceita   aceita
+ID          ifx              aceita   aceita   reservada seguida de letra
+ID          if1              aceita   aceita
+ID          int2             aceita   aceita
+ID          beginend         aceita   aceita
+ID          program          aceita   aceita   reservadas casam o padrao de ID
+ID          begin            aceita   aceita
+ID          end              aceita   aceita
+ID          read             aceita   aceita
+ID          write            aceita   aceita
+ID          if               aceita   aceita
+ID          then             aceita   aceita
+ID          else             aceita   aceita
+ID          while            aceita   aceita
+ID          do               aceita   aceita
+ID          int              aceita   aceita
+ID          (vazio)          rejeita  rejeita
+ID          Abc              rejeita  rejeita  maiuscula
+ID          aBc              rejeita  rejeita
+ID          ABC              rejeita  rejeita
+ID          X                rejeita  rejeita
+ID          _a               rejeita  rejeita  comeca com _
+ID          _                rejeita  rejeita
+ID          1abc             rejeita  rejeita  comeca com digito
+ID          9                rejeita  rejeita
+ID          x-y              rejeita  rejeita
+ID          a.b              rejeita  rejeita
+ID          a+b              rejeita  rejeita
+ID          x\s              rejeita  rejeita
+ID          \sx              rejeita  rejeita
+ID          a$               rejeita  rejeita
+
+# ---- NUMBER: [0-9]+, valor ate 2147483647 (secao 6.2) -> afd_number.jff
+NUMBER      0                aceita   aceita
+NUMBER      42               aceita   aceita
+NUMBER      100              aceita   aceita
+NUMBER      007              aceita   aceita
+NUMBER      1234567890       aceita   aceita
+NUMBER      2147483647       aceita   aceita
+NUMBER      0002147483647    aceita   aceita
+NUMBER      2147483648       aceita   rejeita  acima de 2^31-1
+NUMBER      4294967296       aceita   rejeita
+NUMBER      99999999999      aceita   rejeita
+NUMBER      (vazio)          rejeita  rejeita
+NUMBER      -1               rejeita  rejeita  sem menos unario
+NUMBER      +1               rejeita  rejeita
+NUMBER      1.5              rejeita  rejeita
+NUMBER      12a              rejeita  rejeita
+NUMBER      a12              rejeita  rejeita
+NUMBER      1_000            rejeita  rejeita
+NUMBER      \s1              rejeita  rejeita
+NUMBER      1\s              rejeita  rejeita
+
+# ---- COMMENT: //[^\n]* -> afd_comentario.jff
+COMMENT     //               aceita   aceita
+COMMENT     //\scomentario   aceita   aceita
+COMMENT     //x              aceita   aceita
+COMMENT     ///              aceita   aceita
+COMMENT     //==             aceita   aceita
+COMMENT     //x=1;           aceita   aceita
+COMMENT     //\sa\s//\sb     aceita   aceita
+COMMENT     //ABC_xyz        aceita   aceita
+COMMENT     //[x]            aceita   aceita
+COMMENT     //{}(),.:        aceita   aceita
+COMMENT     //!"#$%&'*+-<>?@ aceita   aceita
+COMMENT     //\\^`|~         aceita   aceita
+COMMENT     //\ttab          aceita   aceita
+COMMENT     //x\r            aceita   aceita   \r de arquivo do Windows
+COMMENT     (vazio)          rejeita  rejeita
+COMMENT     /                rejeita  rejeita
+COMMENT     /\s/             rejeita  rejeita
+COMMENT     \s//x            rejeita  rejeita
+COMMENT     //x\n            rejeita  rejeita  a quebra de linha nao faz parte
+COMMENT     //\n             rejeita  rejeita
+COMMENT     //x\ny           rejeita  rejeita
+COMMENT     #x               rejeita  rejeita
+COMMENT     /*x*/            rejeita  rejeita
+COMMENT     x//              rejeita  rejeita
+
+# ---- WHITESPACE: [ \t\n]+ (o lexer aceita tambem \r) -> afd_whitespace.jff
+WHITESPACE  \s               aceita   aceita
+WHITESPACE  \s\s\s           aceita   aceita
+WHITESPACE  \t               aceita   aceita
+WHITESPACE  \n               aceita   aceita
+WHITESPACE  \n\n             aceita   aceita
+WHITESPACE  \r\n             aceita   aceita
+WHITESPACE  \s\t\n\r\s       aceita   aceita
+WHITESPACE  (vazio)          rejeita  rejeita
+WHITESPACE  a                rejeita  rejeita
+WHITESPACE  \sa              rejeita  rejeita
+WHITESPACE  a\s              rejeita  rejeita
+WHITESPACE  //               rejeita  rejeita
+WHITESPACE  \s//x            rejeita  rejeita
+WHITESPACE  \\t              rejeita  rejeita  barra e t literais
+
+# ---- operadores e pontuacao -> afd_operadores.jff
+ASSIGN      =                aceita   aceita
+EQ          ==               aceita   aceita
+PLUS        +                aceita   aceita
+MINUS       -                aceita   aceita
+TIMES       *                aceita   aceita
+DIVIDE      /                aceita   aceita
+LT          <                aceita   aceita
+GT          >                aceita   aceita
+LPAREN      (                aceita   aceita
+RPAREN      )                aceita   aceita
+LBRACE      {                aceita   aceita
+RBRACE      }                aceita   aceita
+SEMICOLON   ;                aceita   aceita
+COLON       :                aceita   aceita
+COMMA       ,                aceita   aceita
+DOT         .                aceita   aceita
+ASSIGN      ==               rejeita  rejeita  e EQ
+EQ          =                rejeita  rejeita  e ASSIGN
+EQ          ===              rejeita  rejeita
+ASSIGN      =\s              rejeita  rejeita
+ASSIGN      (vazio)          rejeita  rejeita
+DIVIDE      //               rejeita  rejeita  e comentario
+DIVIDE      /*               rejeita  rejeita
+LT          <=               rejeita  rejeita
+GT          >=               rejeita  rejeita
+LT          <>               rejeita  rejeita
+EQ          !=               rejeita  rejeita
+PLUS        ++               rejeita  rejeita
+PLUS        +=               rejeita  rejeita
+MINUS       --               rejeita  rejeita
+MINUS       -1               rejeita  rejeita
+TIMES       **               rejeita  rejeita
+COLON       :=               rejeita  rejeita
+DOT         ..               rejeita  rejeita
+SEMICOLON   ;;               rejeita  rejeita
+LPAREN      ()               rejeita  rejeita
+RPAREN      (                rejeita  rejeita  e LPAREN
+RPAREN      ))               rejeita  rejeita
+LBRACE      [                rejeita  rejeita
+RBRACE      ]                rejeita  rejeita
+COMMA       ;                rejeita  rejeita  e SEMICOLON
+GT          <                rejeita  rejeita  e LT
+
+# ---- palavras reservadas -> afd_palavras_reservadas.jff
+PROGRAM     program          aceita   aceita
+BEGIN       begin            aceita   aceita
+END         end              aceita   aceita
+READ        read             aceita   aceita
+WRITE       write            aceita   aceita
+IF          if               aceita   aceita
+THEN        then             aceita   aceita
+ELSE        else             aceita   aceita
+WHILE       while            aceita   aceita
+DO          do               aceita   aceita
+INT         int              aceita   aceita
+PROGRAM     progr            rejeita  rejeita  prefixo
+PROGRAM     programa         rejeita  rejeita
+PROGRAM     Program          rejeita  rejeita
+PROGRAM     PROGRAM          rejeita  rejeita
+PROGRAM     (vazio)          rejeita  rejeita
+BEGIN       begi             rejeita  rejeita
+BEGIN       beginend         rejeita  rejeita
+END         en               rejeita  rejeita
+END         endx             rejeita  rejeita
+END         end_             rejeita  rejeita
+READ        reads            rejeita  rejeita
+WRITE       writ             rejeita  rejeita
+IF          ifx              rejeita  rejeita  reservada seguida de letra
+IF          if1              rejeita  rejeita
+IF          if_              rejeita  rejeita
+IF          iff              rejeita  rejeita
+IF          i                rejeita  rejeita
+IF          int              rejeita  rejeita  e INT
+THEN        the              rejeita  rejeita
+THEN        thenn            rejeita  rejeita
+ELSE        els              rejeita  rejeita
+ELSE        elseif           rejeita  rejeita
+ELSE        end              rejeita  rejeita  e END
+WHILE       whil             rejeita  rejeita
+WHILE       whiles           rejeita  rejeita
+DO          d                rejeita  rejeita
+DO          od               rejeita  rejeita
+DO          do\s             rejeita  rejeita
+DO          \sdo             rejeita  rejeita
+INT         in               rejeita  rejeita
+INT         integer          rejeita  rejeita
+INT         if               rejeita  rejeita  e IF
