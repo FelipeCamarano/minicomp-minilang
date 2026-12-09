@@ -1,0 +1,17 @@
+[trace] iniciando o programa 'fatorial'
+[trace] 3:3  read(n)  =>  n := 3
+[trace] 4:3  fat = 1  =>  fat := 1
+[trace] 5:3  while n > 0  =>  verdadeiro (3 > 0)  ->  executa o corpo
+[trace] 7:5  fat = fat * n  =>  fat := 3
+[trace] 8:5  n = n - 1  =>  n := 2
+[trace] 5:3  while n > 0  =>  verdadeiro (2 > 0)  ->  executa o corpo
+[trace] 7:5  fat = fat * n  =>  fat := 6
+[trace] 8:5  n = n - 1  =>  n := 1
+[trace] 5:3  while n > 0  =>  verdadeiro (1 > 0)  ->  executa o corpo
+[trace] 7:5  fat = fat * n  =>  fat := 6
+[trace] 8:5  n = n - 1  =>  n := 0
+[trace] 5:3  while n > 0  =>  falso (0 > 0)  ->  sai do laço
+[trace] 10:3  write(fat)  =>  imprime 6
+6
+[trace] fim da execução
+[trace] variáveis: n=0 fat=6
