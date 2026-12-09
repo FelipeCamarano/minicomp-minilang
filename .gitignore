@@ -1,0 +1,5 @@
+minilang
+lextest
+*.o
+*.exe
+relatorio/
