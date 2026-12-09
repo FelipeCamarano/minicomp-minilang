@@ -19,9 +19,39 @@
 			<read> </read>
 		</transition>
 		<transition>
+			<from>0</from>
+			<to>1</to>
+			<read>&#9;</read>
+		</transition>
+		<transition>
+			<from>0</from>
+			<to>1</to>
+			<read>&#10;</read>
+		</transition>
+		<transition>
+			<from>0</from>
+			<to>1</to>
+			<read>&#13;</read>
+		</transition>
+		<transition>
 			<from>1</from>
 			<to>1</to>
 			<read> </read>
+		</transition>
+		<transition>
+			<from>1</from>
+			<to>1</to>
+			<read>&#9;</read>
+		</transition>
+		<transition>
+			<from>1</from>
+			<to>1</to>
+			<read>&#10;</read>
+		</transition>
+		<transition>
+			<from>1</from>
+			<to>1</to>
+			<read>&#13;</read>
 		</transition>
 	</automaton>
 </structure>

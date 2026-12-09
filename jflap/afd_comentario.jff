@@ -325,7 +325,7 @@
 		<transition>
 			<from>2</from>
 			<to>2</to>
-			<read>[</read>
+			<read>[[-[]</read>
 		</transition>
 		<transition>
 			<from>2</from>
@@ -501,6 +501,16 @@
 			<from>2</from>
 			<to>2</to>
 			<read>~</read>
+		</transition>
+		<transition>
+			<from>2</from>
+			<to>2</to>
+			<read>&#9;</read>
+		</transition>
+		<transition>
+			<from>2</from>
+			<to>2</to>
+			<read>&#13;</read>
 		</transition>
 	</automaton>
 </structure>
