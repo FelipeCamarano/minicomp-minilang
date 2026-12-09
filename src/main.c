@@ -108,7 +108,8 @@ static void usage(FILE *out, const char *prog) {
 int main(int argc, char **argv) {
     const char *path = NULL;
     int ast_only = 0, trace = 0, have_input = 0;
-    IntList in = {0, 0, 0};
+    IntList in = {0, 0, 0};      /* valores de -i, lidos primeiro */
+    IntList extra = {0, 0, 0};   /* valores escritos depois do arquivo .ml */
 
     setup_console();
 
@@ -136,10 +137,12 @@ int main(int argc, char **argv) {
                 fprintf(stderr, "Erro: valor de entrada inválido '%s'\n", a);
                 return 2;
             }
-            list_push(&in, v);
+            list_push(&extra, v);
             have_input = 1;
         }
     }
+    for (size_t k = 0; k < extra.n; k++) list_push(&in, extra.v[k]);
+    free(extra.v);
 
     if (!path) {
         usage(stderr, argv[0]);
