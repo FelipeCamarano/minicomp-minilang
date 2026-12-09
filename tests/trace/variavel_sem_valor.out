@@ -1,0 +1,7 @@
+[trace] iniciando o programa 't'
+[trace] 3:7  aviso: 'x' lida sem valor atribuído; assumindo 0
+[trace] 3:3  y = x + 1  =>  y := 1
+[trace] 4:3  write(y)  =>  imprime 1
+1
+[trace] fim da execução
+[trace] variáveis: x=0 y=1

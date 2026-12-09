@@ -1,0 +1,9 @@
+Erro léxico (linha 3, coluna 9): caractere inesperado '@'
+Erro sintático (linha 3, coluna 11): esperado ';' ou 'end', encontrado número '3'
+Erro léxico (linha 4, coluna 3): letra maiúscula 'Y' (identificadores usam apenas a-z)
+Erro sintático (linha 4, coluna 5): esperado comando, ';' ou 'end', encontrado '='
+Erro léxico (linha 5, coluna 9): número fora do limite (máximo 2147483647)
+Erro sintático (linha 5, coluna 20): esperado expressão (identificador, número ou '('), encontrado ';'
+Erro léxico (linha 6, coluna 3): identificador não pode começar com '_'
+
+Análise falhou: 7 erro(s).

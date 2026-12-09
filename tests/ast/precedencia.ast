@@ -1,0 +1,10 @@
+Análise concluída sem erros. AST:
+
+Program 'precedencia'
+  Block
+    Assign 'x'
+      BinOp '+'
+        Number 1
+        BinOp '*'
+          Number 2
+          Number 3

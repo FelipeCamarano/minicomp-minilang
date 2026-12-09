@@ -1,0 +1,7 @@
+[trace] iniciando o programa 'if_sem_else'
+[trace] 3:3  read(a)  =>  a := 5
+[trace] 4:3  if a > 10  =>  falso (5 > 10)  ->  sem else, segue adiante
+[trace] 5:3  write(2)  =>  imprime 2
+2
+[trace] fim da execução
+[trace] variáveis: a=5

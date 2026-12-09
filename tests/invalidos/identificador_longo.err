@@ -1,0 +1,4 @@
+Erro léxico (linha 3, coluna 3): identificador muito longo (máximo 63 caracteres)
+Erro sintático (linha 3, coluna 68): esperado comando, ';' ou 'end', encontrado '='
+
+Análise falhou: 2 erro(s).

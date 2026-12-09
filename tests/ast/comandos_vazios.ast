@@ -1,0 +1,6 @@
+Análise concluída sem erros. AST:
+
+Program 'comandos_vazios'
+  Block
+    Assign 'x'
+      Number 1

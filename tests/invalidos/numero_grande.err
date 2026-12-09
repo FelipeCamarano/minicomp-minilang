@@ -1,0 +1,4 @@
+Erro léxico (linha 3, coluna 7): número fora do limite (máximo 2147483647)
+Erro sintático (linha 4, coluna 1): esperado expressão (identificador, número ou '('), encontrado 'end'
+
+Análise falhou: 2 erro(s).

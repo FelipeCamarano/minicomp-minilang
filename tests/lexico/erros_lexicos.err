@@ -1,0 +1,7 @@
+Erro léxico (linha 1, coluna 1): letra maiúscula 'X' (identificadores usam apenas a-z)
+Erro léxico (linha 1, coluna 7): caractere inesperado '@'
+Erro léxico (linha 2, coluna 1): identificador não pode começar com '_'
+Erro léxico (linha 2, coluna 7): caractere inesperado '$'
+Erro léxico (linha 3, coluna 1): letra maiúscula 'A' (identificadores usam apenas a-z)
+
+5 erro(s) léxico(s).

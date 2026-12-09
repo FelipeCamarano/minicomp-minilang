@@ -1,0 +1,24 @@
+Análise concluída sem erros. AST:
+
+Program 'fatorial'
+  Block
+    Read 'n'
+    Assign 'fat'
+      Number 1
+    While
+      cond:
+        RelOp '>'
+          Id 'n'
+          Number 0
+      body:
+        Block
+          Assign 'fat'
+            BinOp '*'
+              Id 'fat'
+              Id 'n'
+          Assign 'n'
+            BinOp '-'
+              Id 'n'
+              Number 1
+    Write
+      Id 'fat'

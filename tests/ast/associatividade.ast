@@ -1,0 +1,16 @@
+Análise concluída sem erros. AST:
+
+Program 'associatividade'
+  Block
+    Assign 'a'
+      BinOp '-'
+        BinOp '-'
+          Number 10
+          Number 3
+        Number 2
+    Assign 'b'
+      BinOp '/'
+        BinOp '/'
+          Number 100
+          Number 5
+        Number 2

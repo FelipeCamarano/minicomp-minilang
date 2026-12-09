@@ -1,0 +1,18 @@
+Análise concluída sem erros. AST:
+
+Program 'if_else_blocos'
+  Block
+    If
+      cond:
+        RelOp '<'
+          Id 'x'
+          Number 1
+      then:
+        Block
+          Assign 'x'
+            Number 1
+      else:
+        Block
+          Read 'x'
+          Write
+            Id 'x'

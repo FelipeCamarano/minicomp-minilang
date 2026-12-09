@@ -1,0 +1,7 @@
+  1:1   NUMBER     '0'
+  1:3   NUMBER     '007'
+  1:7   NUMBER     '2147483647'
+  1:18  ERROR      '2147483648'
+  1:29  NUMBER     '12'
+  1:31  ID         'abc'
+  2:1   EOF        'EOF'

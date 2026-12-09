@@ -1,0 +1,8 @@
+[trace] iniciando o programa 'maximo'
+[trace] 3:3  read(a)  =>  a := 3
+[trace] 4:3  read(b)  =>  b := 7
+[trace] 5:3  if a > b  =>  falso (3 > 7)  ->  executa o else
+[trace] 8:5  write(b)  =>  imprime 7
+7
+[trace] fim da execução
+[trace] variáveis: a=3 b=7

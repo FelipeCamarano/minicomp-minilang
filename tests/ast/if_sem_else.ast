@@ -1,0 +1,13 @@
+Análise concluída sem erros. AST:
+
+Program 'if_sem_else'
+  Block
+    Read 'a'
+    If
+      cond:
+        RelOp '=='
+          Id 'a'
+          Number 0
+      then:
+        Write
+          Number 1

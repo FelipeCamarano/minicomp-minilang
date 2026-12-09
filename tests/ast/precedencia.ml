@@ -1,0 +1,4 @@
+program precedencia:
+begin
+  x = 1 + 2 * 3
+end.

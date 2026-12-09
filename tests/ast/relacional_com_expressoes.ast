@@ -1,0 +1,18 @@
+Análise concluída sem erros. AST:
+
+Program 'r'
+  Block
+    If
+      cond:
+        RelOp '>'
+          BinOp '+'
+            Id 'a'
+            Number 1
+          BinOp '*'
+            BinOp '-'
+              Id 'b'
+              Number 2
+            Id 'c'
+      then:
+        Assign 'x'
+          Number 0

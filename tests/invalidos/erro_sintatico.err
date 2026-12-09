@@ -1,0 +1,5 @@
+Erro sintático (linha 4, coluna 10): esperado expressão (identificador, número ou '('), encontrado ';'
+Erro sintático (linha 6, coluna 5): esperado 'then', encontrado identificador 'y'
+Erro sintático (linha 7, coluna 6): esperado '.', encontrado ';'
+
+Análise falhou: 3 erro(s).

@@ -1,0 +1,3 @@
+programa x:
+begin
+end.

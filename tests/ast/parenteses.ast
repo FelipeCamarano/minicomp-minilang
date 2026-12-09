@@ -1,0 +1,16 @@
+Análise concluída sem erros. AST:
+
+Program 'parenteses'
+  Block
+    Assign 'x'
+      BinOp '*'
+        BinOp '+'
+          Number 1
+          Number 2
+        Number 3
+    Assign 'y'
+      BinOp '-'
+        Number 10
+        BinOp '-'
+          Number 3
+          Number 2

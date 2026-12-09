@@ -1,0 +1,28 @@
+Análise concluída sem erros. AST:
+
+Program 'w'
+  Block
+    While
+      cond:
+        RelOp '<'
+          Id 'i'
+          Number 3
+      body:
+        Assign 'i'
+          BinOp '+'
+            Id 'i'
+            Number 1
+    If
+      cond:
+        RelOp '>'
+          Id 'i'
+          Number 2
+      then:
+        Read 'j'
+      else:
+        Write
+          BinOp '*'
+            Id 'i'
+            BinOp '+'
+              Number 2
+              Id 'j'

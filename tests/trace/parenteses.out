@@ -1,0 +1,8 @@
+[trace] iniciando o programa 'parenteses'
+[trace] 3:3  x = (1 + 2) * 3  =>  x := 9
+[trace] 4:3  y = 10 - (3 - 2)  =>  y := 9
+[trace] 5:3  z = 10 - 3 - 2  =>  z := 5
+[trace] 6:3  write(x + y * z)  =>  imprime 54
+54
+[trace] fim da execução
+[trace] variáveis: x=9 y=9 z=5

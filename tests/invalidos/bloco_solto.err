@@ -1,0 +1,4 @@
+Erro sintático (linha 3, coluna 3): esperado comando, ';' ou 'end', encontrado 'begin'
+Erro sintático (linha 6, coluna 1): esperado '.', encontrado 'end'
+
+Análise falhou: 2 erro(s).
