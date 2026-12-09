@@ -84,19 +84,31 @@ static Token lex_error(Lexer *lx, int line, int col, const char *lexeme,
 /* Espaços e comentários                                               */
 /* ------------------------------------------------------------------ */
 
-/* Ignora espaços, tabs, quebras de linha (inclusive \r) e comentários //. */
-static void skip_ignored(Lexer *lx) {
-    for (;;) {
-        int c = peek(lx);
-        if (c == ' ' || c == '\t' || c == '\n' || c == '\r') {
-            advance(lx);
-        } else if (c == '/' && peek2(lx) == '/') {
-            while (peek(lx) != '\n' && peek(lx) != '\0')
-                advance(lx);
-        } else {
-            break;
-        }
+static int is_space(int c) { return c == ' ' || c == '\t' || c == '\n' || c == '\r'; }
+
+/* WHITESPACE: [ \t\n\r]+ (o \r vem de arquivos salvos no Windows).
+ * Devolve 1 se consumiu algum caractere. */
+static int skip_espacos(Lexer *lx) {
+    int achou = 0;
+    while (is_space(peek(lx))) {
+        advance(lx);
+        achou = 1;
     }
+    return achou;
+}
+
+/* COMMENT: //[^\n]* (a quebra de linha fica para skip_espacos). */
+static int skip_comentario(Lexer *lx) {
+    if (peek(lx) != '/' || peek2(lx) != '/') return 0;
+    while (peek(lx) != '\n' && peek(lx) != '\0')
+        advance(lx);
+    return 1;
+}
+
+/* Ignora espacos e comentarios, em qualquer ordem. */
+static void skip_ignored(Lexer *lx) {
+    while (skip_espacos(lx) || skip_comentario(lx))
+        ;
 }
 
 /* ------------------------------------------------------------------ */
